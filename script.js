@@ -1,4 +1,4 @@
-// 🔥 IMPORT FIREBASE
+// 🔥 IMPORT FIREBASE (MODULE)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
@@ -14,139 +14,110 @@ const firebaseConfig = {
   measurementId: "G-5MYNCHJHW9"
 };
 
-// 🚀 INIT
+// 🚀 INIT FIREBASE
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// 🎡 CANVAS
+// 📱 TELEGRAM MINI APP (optional)
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.expand();
+  tg.ready();
+}
+
+// ==========================
+// 🎡 CANVAS SETUP
+// ==========================
 const canvas = document.getElementById("wheel");
 const ctx = canvas.getContext("2d");
-
 canvas.width = 300;
 canvas.height = 300;
 
-// 👥 DATA PLAYER
-const names = ["Difa", "Lia", "Difa", "Lia", "Difa", "Lia", "Difa", "Lia"];
+// 🎯 DATA
+const options = ["Difa","Lia","Difa","Lia","Difa","Lia","Difa","Lia"];
 
 const questions = {
   Difa: [
-    "Lagu favorit?",
-    "Crush sekarang?",
+    "Rahasia kamu?",
+    "Crush kamu siapa?",
     "Pernah nangis gara-gara siapa?",
     "Hal paling malu?",
-    "Pernah bohong ke siapa?",
-    "Orang paling ngeselin?",
-    "Pernah suka temen?",
-    "Rahasia yang belum keungkap?",
+    "Pernah bohong?",
     "Kangen siapa?",
-    "Pernah ghosting?",
-    "Pernah diselingkuhin?",
-    "Cinta pertama?",
-    "Pernah baper sepihak?",
     "Pernah cemburu?",
     "Pernah stalking?",
+    "Cinta pertama?",
+    "Hal yang ditakutin?",
+    "Pernah iri?",
+    "Pernah ghosting?",
     "Pernah naksir guru?",
-    "Pernah bohong ke ortu?",
-    "Pernah nangis di sekolah?",
-    "Pernah ngerasa jelek?",
-    "Pernah iri sama orang?",
-    "Hal yang ditakutin?"
+    "Film favorit?",
+    "Lagu favorit?",
+    "Pernah dimarahin?",
+    "Orang penting?",
+    "Pernah jatuh cinta?",
+    "Warna favorit?",
+    "Pernah baper?",
+    "Mimpi terbesar?"
   ],
   Lia: [
-    "Lagu favorit?",
-    "Crush sekarang?",
+    "Rahasia kamu?",
+    "Crush kamu siapa?",
     "Pernah nangis gara-gara siapa?",
     "Hal paling malu?",
-    "Pernah bohong ke siapa?",
-    "Orang paling ngeselin?",
-    "Pernah suka temen?",
-    "Rahasia yang belum keungkap?",
+    "Pernah bohong?",
     "Kangen siapa?",
-    "Pernah ghosting?",
-    "Pernah diselingkuhin?",
-    "Cinta pertama?",
-    "Pernah baper sepihak?",
     "Pernah cemburu?",
     "Pernah stalking?",
+    "Cinta pertama?",
+    "Hal yang ditakutin?",
+    "Pernah iri?",
+    "Pernah ghosting?",
     "Pernah naksir guru?",
-    "Pernah bohong ke ortu?",
-    "Pernah nangis di sekolah?",
-    "Pernah ngerasa jelek?",
-    "Pernah iri sama orang?",
-    "Hal yang ditakutin?"
+    "Film favorit?",
+    "Lagu favorit?",
+    "Pernah dimarahin?",
+    "Orang penting?",
+    "Pernah jatuh cinta?",
+    "Warna favorit?",
+    "Pernah baper?",
+    "Mimpi terbesar?"
   ]
 };
 
+// ==========================
 // 🎨 DRAW WHEEL
+// ==========================
 function drawWheel() {
-  const arc = (2 * Math.PI) / names.length;
+  const arc = (2 * Math.PI) / options.length;
 
-  names.forEach((name, i) => {
+  for (let i = 0; i < options.length; i++) {
     ctx.beginPath();
-    ctx.fillStyle = i % 2 === 0 ? "#ff8fb1" : "#ff5c9d";
-    ctx.moveTo(150, 150);
-    ctx.arc(150, 150, 150, arc * i, arc * (i + 1));
+    ctx.fillStyle = i % 2 ? "#ff69b4" : "#ffc0cb";
+    ctx.moveTo(150,150);
+    ctx.arc(150,150,150,i*arc,(i+1)*arc);
     ctx.fill();
 
     ctx.save();
-    ctx.translate(150, 150);
-    ctx.rotate(arc * i + arc / 2);
+    ctx.translate(150,150);
+    ctx.rotate(i*arc + arc/2);
     ctx.fillStyle = "#fff";
     ctx.font = "bold 14px sans-serif";
-    ctx.fillText(name, 60, 5);
+    ctx.fillText(options[i],50,5);
     ctx.restore();
-  });
+  }
 }
 
 drawWheel();
 
-// 🎯 SPIN
-let angle = 0;
+// ==========================
+// 🎮 ROOM SYSTEM
+// ==========================
 let currentRoom = null;
 
-function spinWheel(finalDeg) {
-  canvas.style.transition = "transform 4s ease-out";
-  canvas.style.transform = `rotate(${finalDeg}deg)`;
-
-  setTimeout(() => {
-    const index = Math.floor(names.length - (finalDeg % 360) / (360 / names.length)) % names.length;
-    const selected = names[index];
-    showQuestion(selected);
-  }, 4000);
-}
-
-// 🎀 POPUP
-function showQuestion(name) {
-  const list = questions[name];
-  const randomQ = list[Math.floor(Math.random() * list.length)];
-
-  document.getElementById("popupName").innerText = name;
-  document.getElementById("popupText").innerText = randomQ;
-  document.getElementById("popup").style.display = "flex";
-}
-
-window.closePopup = function () {
-  document.getElementById("popup").style.display = "none";
-};
-
-// 🎮 SPIN BUTTON
-document.getElementById("spinBtn").onclick = () => {
-  if (!currentRoom) {
-    alert("Masuk room dulu!");
-    return;
-  }
-
-  const randomDeg = Math.floor(Math.random() * 360 + 2000);
-
-  // 🔥 KIRIM KE FIREBASE
-  update(ref(db, "rooms/" + currentRoom), {
-    spin: randomDeg
-  });
-};
-
-// 🔥 CREATE ROOM
+// CREATE ROOM
 document.getElementById("createRoom").onclick = () => {
-  const code = Math.random().toString(36).substring(2, 7).toUpperCase();
+  const code = Math.random().toString(36).substring(2,7).toUpperCase();
   currentRoom = code;
 
   set(ref(db, "rooms/" + code), {
@@ -158,10 +129,10 @@ document.getElementById("createRoom").onclick = () => {
   listenRoom(code);
 };
 
-// 🔗 JOIN ROOM
+// JOIN ROOM
 document.getElementById("joinRoom").onclick = () => {
   const code = document.getElementById("roomInput").value.toUpperCase();
-  if (!code) return;
+  if (!code) return alert("Masukin kode!");
 
   currentRoom = code;
   document.getElementById("roomCodeDisplay").innerText = "Joined: " + code;
@@ -169,16 +140,87 @@ document.getElementById("joinRoom").onclick = () => {
   listenRoom(code);
 };
 
-// 👂 LISTENER (REALTIME)
+// ==========================
+// 🎡 SPIN SYSTEM
+// ==========================
+let angle = 0;
+
+// BUTTON SPIN
+document.getElementById("spinBtn").onclick = () => {
+  if (!currentRoom) {
+    alert("Masuk room dulu!");
+    return;
+  }
+
+  const spinValue = Math.random() * 360 + 2000;
+
+  update(ref(db, "rooms/" + currentRoom), {
+    spin: spinValue
+  });
+};
+
+// LISTEN REALTIME
 function listenRoom(code) {
   const roomRef = ref(db, "rooms/" + code);
 
-  onValue(roomRef, (snapshot) => {
-    const data = snapshot.val();
+  onValue(roomRef, (snap) => {
+    const data = snap.val();
     if (!data) return;
 
     if (data.spin) {
-      spinWheel(data.spin);
+      startSpin(data.spin);
     }
   });
-      }
+}
+
+// ANIMASI SPIN
+function startSpin(spin) {
+  let duration = 2000;
+  let start = null;
+
+  function animate(t) {
+    if (!start) start = t;
+
+    let progress = t - start;
+    let rotate = spin * (progress / duration);
+
+    ctx.clearRect(0,0,300,300);
+    ctx.save();
+    ctx.translate(150,150);
+    ctx.rotate((angle + rotate) * Math.PI/180);
+    ctx.translate(-150,-150);
+    drawWheel();
+    ctx.restore();
+
+    if (progress < duration) {
+      requestAnimationFrame(animate);
+    } else {
+      angle += spin;
+      showResult();
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+// ==========================
+// 🎉 RESULT + POPUP
+// ==========================
+function showResult() {
+  const arc = 360 / options.length;
+  const index = Math.floor((360 - (angle % 360)) / arc) % options.length;
+
+  const name = options[index];
+  const list = questions[name];
+  const randomQ = list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById("popupName").innerText = name;
+  document.getElementById("popupText").innerText = randomQ;
+
+  document.getElementById("popup").style.display = "flex";
+}
+
+// CLOSE POPUP
+window.closePopup = function () {
+  document.getElementById("popup").style.display = "none";
+};

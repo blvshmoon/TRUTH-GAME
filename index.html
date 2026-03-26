@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spin Truth Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 🔥 ROOM SECTION (DITAMBAH, UI LAMA TETEP) -->
+<div class="room-container">
+  <button id="createRoom">Create Room</button>
+  
+  <div class="join-box">
+    <input type="text" id="roomInput" placeholder="Enter Code..." />
+    <button id="joinRoom">Join</button>
+  </div>
+  
+  <p id="roomCodeDisplay"></p>
+</div>
+
+<!-- 🎡 TITLE -->
+<h1 class="title">🎡 Spin Truth Game</h1>
+
+<!-- 🔺 POINTER -->
+<div class="pointer"></div>
+
+<!-- 🎯 WHEEL -->
+<canvas id="wheel"></canvas>
+
+<!-- 🔘 BUTTON -->
+<button id="spinBtn">SPIN 💫</button>
+
+<!-- 🎀 POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <h2 id="popupName"></h2>
+    <p id="popupText"></p>
+    <button onclick="closePopup()">OK 💗</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+  </html>

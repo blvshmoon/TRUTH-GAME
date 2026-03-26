@@ -4,35 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Spin Truth Game</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- 🔥 ROOM SECTION (DITAMBAH, UI LAMA TETEP) -->
+<!-- 🔥 ROOM (TAMBAHAN, UI LAMA GA DIUBAH) -->
 <div class="room-container">
   <button id="createRoom">Create Room</button>
-  
+
   <div class="join-box">
     <input type="text" id="roomInput" placeholder="Enter Code..." />
     <button id="joinRoom">Join</button>
   </div>
-  
+
   <p id="roomCodeDisplay"></p>
 </div>
 
-<!-- 🎡 TITLE -->
+<!-- 🎡 TITLE (SAMA) -->
 <h1 class="title">🎡 Spin Truth Game</h1>
 
-<!-- 🔺 POINTER -->
+<!-- 🔺 POINTER (SAMA) -->
 <div class="pointer"></div>
 
-<!-- 🎯 WHEEL -->
+<!-- 🎯 WHEEL (SAMA) -->
 <canvas id="wheel"></canvas>
 
-<!-- 🔘 BUTTON -->
+<!-- 🔘 BUTTON (SAMA) -->
 <button id="spinBtn">SPIN 💫</button>
 
-<!-- 🎀 POPUP -->
+<!-- 🎀 POPUP (SAMA) -->
 <div id="popup" class="popup">
   <div class="popup-content">
     <h2 id="popupName"></h2>
@@ -41,6 +46,8 @@
   </div>
 </div>
 
-<script src="script.js"></script>
+<!-- ⚠️ PENTING: MODULE BIAR FIREBASE JALAN -->
+<script type="module" src="script.js"></script>
+
 </body>
-  </html>
+</html>
